@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kaizen Garden — 1% Better Every Day</title>
+  <style>
+    /* === SECTION: DESIGN TOKENS & DUAL THEMES === */
+    :root {
+      /* Day Theme: Kyoto Moss & Indigo Porcelain */
+      --bg: #EEF3F0;
+      --surface: #FAFDFB;
+      --surface-subtle: #E3ECE7;
+      --primary: #2B4C7E;
+      --primary-hover: #203A63;
+      --primary-soft: rgba(43, 76, 126, 0.12);
+      --secondary: #2D6A4F;
+      --secondary-hover: #21513C;
+      --secondary-soft: rgba(45, 106, 79, 0.12);
+      --warm: #D96B43;
+      --warm-hover: #BE5630;
+      --warm-soft: rgba(217, 107, 67, 0.13);
+      --danger: #C0392B;
+      --danger-soft: rgba(192, 57, 43, 0.12);
+      --text: #1B2A26;
+      --text-muted: #526660;
+      --border: #D0DDD6;
+      --header-bg: rgba(238, 243, 240, 0.92);
+      --shadow: 0 4px 18px rgba(27, 42, 38, 0.06);
+      --shadow-lg: 0 16px 38px rgba(27, 42, 38, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      /* Night Theme: Twilight Bioluminescent Bamboo */
+      --bg: #0D1520;
+      --surface: #152233;
+      --surface-subtle: #1D2E44;
+      --primary: #4AD295;
+      --primary-hover: #63DFA8;
+      --primary-soft: rgba(74, 210, 149, 0.15);
+      --secondary: #7EA8E8;
+      --secondary-hover: #98BCF0;
+      --secondary-soft: rgba(126, 168, 232, 0.15);
+      --warm: #F2B84B;
+      --warm-hover: #F6C86F;
+      --warm-soft: rgba(242, 184, 75, 0.15);
+      --danger: #F06A6A;
+      --danger-soft: rgba(240, 106, 106, 0.16);
+      --text: #EBF4F0;
+      --text-muted: #8FA6B8;
+      --border: #253A52;
+      --header-bg: rgba(13, 21, 32, 0.92);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* === SECTION: HEADER & NAVIGATION === */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(43, 76, 126, 0.28);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-mark { color: #0D1520; }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover { background: var(--surface-subtle); color: var(--text); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .nav-tab.active { color: #0D1520; }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav { display: none; }
+    }
+
+    .mobile-nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn .m-icon { font-size: 1.15rem; line-height: 1; }
+    .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* === SECTION: LAYOUT, VIEWS & CARDS === */
+    .app-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+    }
+
+    @media (min-width: 768px) {
+      .app-main { padding-bottom: 56px; }
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* === SECTION: STATUS BAR & RING === */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pill.primary { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .pill.secondary { background: var(--secondary-soft); border-color: var(--secondary); color: var(--secondary); }
+    .pill.warm { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); }
+
+    /* === SECTION: BUTTONS, INPUTS & TAGS === */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-subtle); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    [data-theme="dark"] .btn-primary { color: #0D1520; }
+
+    .btn-secondary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: var(--secondary-hover); }
+    [data-theme="dark"] .btn-secondary { color: #0D1520; }
+
+    .btn-warm { background: var(--warm); border-color: var(--warm); color: #fff; }
+    .btn-warm:hover { background: var(--warm-hover); }
+    [data-theme="dark"] .btn-warm { color: #0D1520; }
+
+    .btn-danger { background: var(--surface); border-color: var(--danger); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tag.xp { background: var(--secondary-soft); border-color: var(--secondary); color: var(--secondary); }
+    .tag.anchor { background: var(--primary); border-color: var(--primary); color: #fff; }
+    [data-theme="dark"] .tag.anchor { color: #0D1520; }
+    .tag.warm { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); }
+
+    /* === SECTION: KYOTO COURTYARD DIORAMA & ANIMATIONS === */
+    .diorama-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      margin-bottom: 12px;
+    }
+
+    .garden-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      user-select: none;
+    }
+
+    .bonsai-hit { cursor: pointer; }
+
+    @keyframes canopySway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.3deg); }
+    }
+    .bonsai-canopy { transform-origin: 300px 185px; animation: canopySway 6.5s ease-in-out infinite; }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(-16px); opacity: 0.72; }
+      50% { transform: translateX(18px); opacity: 0.96; }
+    }
+    .cloud-drift { animation: cloudDrift 20s ease-in-out infinite; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.95; }
+    }
+    .star-twinkle { animation: starTwinkle 3.5s ease-in-out infinite; }
+
+    @keyframes fireflyGlow {
+      0%, 100% { opacity: 0.15; transform: translate(0, 0); }
+      50% { opacity: 0.95; transform: translate(8px, -12px); }
+    }
+    .firefly { animation: fireflyGlow 4.4s ease-in-out infinite; }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .water-ripple { transform-origin: 84px 232px; animation: ripplePulse 3.2s ease-out infinite; }
+
+    @keyframes koiSwimA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(16px, -3px) rotate(5deg); }
+    }
+    .koi-a { animation: koiSwimA 6.5s ease-in-out infinite; }
+
+    @keyframes koiSwimB {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-14px, 3px) rotate(-5deg); }
+    }
+    .koi-b { animation: koiSwimB 7.8s ease-in-out infinite; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0); opacity: 0; }
+      35% { opacity: 0.75; }
+      100% { transform: translateY(-18px); opacity: 0; }
+    }
+    .steam-wisp { animation: steamRise 3.2s ease-out infinite; }
+
+    @keyframes floatPetal {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      85% { opacity: 0.75; }
+      100% { transform: translate(42px, 95px) rotate(160deg); opacity: 0; }
+    }
+    .floating-petal { animation: floatPetal 8s linear infinite; }
+
+    @keyframes dropFall {
+      0% { transform: translateY(-14px); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(84px); opacity: 0; }
+    }
+    .water-drop { animation: dropFall 0.9s ease-in forwards; }
+
+    .relics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .relic-chip {
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      font-size: 0.73rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .relic-chip.unlocked {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .relic-chip.locked { opacity: 0.85; }
+
+    /* === SECTION: TASKS, HABITS & SMART CARDS === */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .task-row.anchor { border-color: var(--primary); background: var(--primary-soft); }
+    .task-row.done { opacity: 0.62; }
+    .task-row.done .task-title { text-decoration: line-through; }
+    .task-row.skipped { opacity: 0.52; border-style: dashed; }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #fff;
+      background: transparent;
+    }
+
+    .task-row.done .check-box { background: var(--primary); }
+    [data-theme="dark"] .task-row.done .check-box { color: #0D1520; }
+
+    .task-title { font-size: 0.88rem; font-weight: 600; }
+    .task-meta { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .chip-toggle {
+      appearance: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-toggle.active {
+      background: var(--warm-soft);
+      border-color: var(--warm);
+      color: var(--warm);
+    }
+
+    /* === SECTION: WEEKLY, HOBBIES & INSIGHTS === */
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .day-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    [data-theme="dark"] .day-pill.active { color: #0D1520; }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .week-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .week-card.today { border-color: var(--primary); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin: 6px 0 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 540px) {
+      .heatmap-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .heat-cell.l1 { background: var(--secondary-soft); border-color: var(--secondary); color: var(--text); }
+    .heat-cell.l2 { background: var(--primary-soft); border-color: var(--primary); color: var(--text); }
+    .heat-cell.l3 { background: var(--primary); border-color: var(--primary); color: #fff; }
+    [data-theme="dark"] .heat-cell.l3 { color: #0D1520; }
+    .heat-cell.rest { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); }
+
+    /* === SECTION: MODALS & TOAST === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(13, 21, 32, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 100;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    @media (min-width: 768px) {
+      .toast { bottom: 24px; }
+    }
+
+    .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+    .toast-undo {
+      background: var(--warm);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- === SECTION: HEADER === -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">🌿</div>
+          <div>
+            <h1 class="brand-title">Kaizen Garden</h1>
+            <div class="brand-sub" id="header-date">1% Better Every Day</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-sm" id="btn-theme" data-action="toggle-theme" title="Toggle Day / Night Theme">🌙 Night</button>
+          <button class="btn btn-sm" data-action="new-day" title="Start Fresh Day">🌅 New Day</button>
+        </div>
+      </div>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-action="switch-view" data-view="today">🌿 Today &amp; Garden</button>
+        <button class="nav-tab" data-action="switch-view" data-view="weekly">📅 Weekly Schedule</button>
+        <button class="nav-tab" data-action="switch-view" data-view="hobbies">🎨 Hobby Trees</button>
+        <button class="nav-tab" data-action="switch-view" data-view="insights">📊 Insights</button>
+        <button class="nav-tab" data-action="switch-view" data-view="settings">⚙️ Edit &amp; Backup</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- === SECTION: MAIN CONTENT & 5 VIEWS === -->
+  <main class="app-main">
+
+    <!-- VIEW 1: TODAY & GARDEN -->
+    <section id="view-today" class="view active">
+      <!-- Top Status Bar -->
+      <div class="card status-bar">
+        <div class="status-left">
+          <div class="ring-wrap" aria-label="Daily 1% Progress">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-subtle)" stroke-width="6"></circle>
+              <circle id="daily-ring-arc" cx="32" cy="32" r="27" fill="none" stroke="var(--primary)" stroke-width="6"
+                stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"
+                transform="rotate(-90 32 32)"></circle>
+            </svg>
+            <div class="ring-text" id="daily-ring-pct">0%</div>
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;" id="status-level">Lv 1 Seed</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" id="status-xp-desc">0 / 65 XP toward +1% Better Today</div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill primary" id="stat-compound">1.00x</span>
+          <span class="pill warm" id="stat-streak">0🔥 Streak</span>
+          <span class="pill secondary" id="stat-drops">💎 0 Drops</span>
+          <button class="btn btn-sm" id="btn-energy" data-action="toggle-energy">⚡ Full-Power (65 XP)</button>
+          <button class="btn btn-sm" id="btn-rest" data-action="toggle-rest">🛡️ Rest Shield: Off</button>
+        </div>
+      </div>
+
+      <!-- Kyoto Courtyard SVG Diorama -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Kyoto Zen Courtyard</h2>
+            <p class="card-subtitle" id="bonsai-subtitle">Tap your Bonsai to water it, or rake the Zen sand</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-water-bonsai" data-action="water-bonsai">💧 Water Bonsai</button>
+            <button class="btn btn-sm" id="btn-rake-sand" data-action="rake-sand">〰️ Rake Sand</button>
+          </div>
+        </div>
+        <div class="diorama-wrap" id="garden-svg-wrap"></div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Garden Relics (Unlock via Milestones or Zen Drops)</div>
+        <div class="relics-strip" id="relics-strip"></div>
+      </div>
+
+      <div class="two-col">
+        <!-- Left Column: Kaizen Micro-Habits & Today's Schedule -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Kaizen Micro-Habits</h2>
+                <p class="card-subtitle">Start with 1 glass of water — small daily wins compound</p>
+              </div>
+            </div>
+            <div class="task-list" id="habits-list"></div>
+            <form style="display:flex; gap:8px; margin-top:12px;" data-action="quick-add-habit">
+              <input class="input" id="quick-habit-input" type="text" placeholder="Add a tiny daily habit..." required />
+              <button class="btn btn-secondary btn-sm" type="submit">＋ Add</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Today's Scheduled Routines</h2>
+                <p class="card-subtitle" id="today-sched-sub">Auto-filtered for today</p>
+              </div>
+            </div>
+            <div class="task-list" id="today-schedule-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">One-Off Tasks</h2>
+            </div>
+            <form style="display:flex; gap:8px; margin-bottom:10px;" data-action="add-oneoff">
+              <input class="input" id="oneoff-input" type="text" placeholder="Add a task for today..." required />
+              <button class="btn btn-primary btn-sm" type="submit">＋ Add</button>
+            </form>
+            <div class="task-list" id="oneoff-list"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Smart Daily Cards -->
+        <div>
+          <!-- Daily Walk / Commute Quest -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🚶 Daily Walk / Commute Quest</h2>
+                <p class="card-subtitle">Track movement &amp; outdoor resilience</p>
+              </div>
+              <span class="tag xp" id="walk-tag">Not logged</span>
+            </div>
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" id="walk-btn-std" data-action="set-walk" data-mode="standard">
+                <div style="font-weight:700; font-size:0.86rem;">🚗 Standard / Drive</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">+5 XP • Logged</div>
+              </button>
+              <button type="button" class="choice-btn" id="walk-btn-out" data-action="set-walk" data-mode="walked">
+                <div style="font-weight:700; font-size:0.86rem;">🌲 Walked Outdoors</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">+15 XP • +15 Wild Skill</div>
+              </button>
+            </div>
+            <button type="button" class="chip-toggle" id="walk-btn-weather" data-action="toggle-weather">❄️ Braved the Weather (+10 XP)</button>
+          </div>
+
+          <!-- Cooking Dinner Smart Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🍳 Cooking Dinner</h2>
+                <p class="card-subtitle">Guilt-free effort tiers for nourishing meals</p>
+              </div>
+              <span class="tag xp" id="dinner-tag">Not logged</span>
+            </div>
+            <div class="choice-grid" id="dinner-modes"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;" id="dinner-bonuses"></div>
+            <form style="display:flex; gap:8px; margin-bottom:12px;" data-action="save-dinner-note">
+              <input class="input" id="dinner-note-input" type="text" placeholder="What's for dinner tonight?" />
+              <button class="btn btn-sm" type="submit">Save</button>
+            </form>
+            <div id="dinner-history"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: WEEKLY SCHEDULE -->
+    <section id="view-weekly" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Weekly Schedule</h2>
+            <p class="card-subtitle">Add recurring routines and assign them to specific days</p>
+          </div>
+        </div>
+        <form style="display:grid; gap:10px; margin-bottom:16px;" data-action="add-weekly-item">
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
+            <input class="input" id="wk-title" type="text" placeholder="Routine title (e.g., Grocery Run, Stretch Class)" required />
+            <input class="input" id="wk-time" type="text" placeholder="Time (e.g., Morning)" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:0.82rem;" id="wk-days-checks">
+            <label><input type="checkbox" value="1" checked /> Mon</label>
+            <label><input type="checkbox" value="2" /> Tue</label>
+            <label><input type="checkbox" value="3" /> Wed</label>
+            <label><input type="checkbox" value="4" /> Thu</label>
+            <label><input type="checkbox" value="5" /> Fri</label>
+            <label><input type="checkbox" value="6" /> Sat</label>
+            <label><input type="checkbox" value="0" /> Sun</label>
+            <button class="btn btn-primary btn-sm" type="submit" style="margin-left:auto;">＋ Add Routine</button>
+          </div>
+        </form>
+        <div class="week-grid" id="weekly-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HOBBY TREES -->
+    <section id="view-hobbies" class="view">
+      <!-- 10-Min Spark Quest Focus Timer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">✨ 10-Min Spark Quest</h2>
+            <p class="card-subtitle">Beat inertia with a tiny, joyful 10-minute creative sprint</p>
+          </div>
+          <span class="pill primary" id="spark-domain-pill">🎨 Craft &amp; Studio</span>
+        </div>
+        <div style="font-size:1.05rem; font-weight:700; margin-bottom:4px;" id="spark-quest-text">Sketch for 10 minutes</div>
+        <div class="timer-display" id="spark-timer">10:00</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-timer-toggle" data-action="timer-toggle">▶ Start Timer</button>
+          <button class="btn btn-sm" data-action="timer-reset">↺ Reset</button>
+          <button class="btn btn-sm" data-action="roll-spark">🎲 Roll New Spark</button>
+          <button class="btn btn-warm btn-sm" data-action="complete-spark">✓ Complete Spark (+30 XP)</button>
+        </div>
+      </div>
+
+      <!-- 4 Customizable Skill Trees -->
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- VIEW 4: INSIGHTS -->
+    <section id="view-insights" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Lifetime Kaizen Stats</h2>
+            <p class="card-subtitle">Every 1% day compounds into remarkable growth</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="insights-stats"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">30-Day Consistency Heatmap</h2>
+            <p class="card-subtitle">Shaded by daily XP earned or Rest Day Shield</p>
+          </div>
+        </div>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: EDIT & BACKUP -->
+    <section id="view-settings" class="view">
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Manage Daily Habits</h2>
+            </div>
+            <div class="task-list" id="settings-habits"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Customize Skill Tree Names</h2>
+            </div>
+            <form id="settings-skills-form" data-action="save-skill-names" style="display:grid; gap:10px;"></form>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Portable JSON Backup &amp; Restore</h2>
+                <p class="card-subtitle">Your data stays 100% local in your browser</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn btn-primary btn-sm" data-action="download-backup">💾 Download Backup (.json)</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                📂 Import Backup (.json)
+                <input type="file" id="import-file" accept=".json,application/json" style="display:none;" />
+              </label>
+              <button class="btn btn-sm" data-action="copy-backup">📋 Copy JSON</button>
+            </div>
+            <textarea class="textarea" id="backup-textarea" rows="7" style="font-family:var(--font-mono); font-size:0.75rem;"></textarea>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button class="btn btn-secondary btn-sm" data-action="restore-textarea">⬆️ Restore from Text</button>
+              <button class="btn btn-danger btn-sm" data-action="open-reset-modal">🗑️ Reset All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === SECTION: MOBILE BOTTOM NAVIGATION === -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-btn active" data-action="switch-view" data-view="today"><span class="m-icon">🌿</span><span>Today</span></button>
+    <button class="mobile-nav-btn" data-action="switch-view" data-view="weekly"><span class="m-icon">📅</span><span>Weekly</span></button>
+    <button class="mobile-nav-btn" data-action="switch-view" data-view="hobbies"><span class="m-icon">🎨</span><span>Hobbies</span></button>
+    <button class="mobile-nav-btn" data-action="switch-view" data-view="insights"><span class="m-icon">📊</span><span>Insights</span></button>
+    <button class="mobile-nav-btn" data-action="switch-view" data-view="settings"><span class="m-icon">⚙️</span><span>Backup</span></button>
+  </nav>
+
+  <!-- === SECTION: MODALS & TOAST === -->
+  <div class="modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card">
+      <h2 id="welcome-title" style="margin:0 0 8px; font-family:var(--font-serif);">🌿 Welcome to Kaizen Garden</h2>
+      <p style="margin:0 0 12px; font-size:0.88rem; color:var(--text-muted);">
+        <strong>Kaizen</strong> means continuous, gentle improvement—just <strong>1% better every day</strong>.
+        Start with one frictionless anchor (your morning glass of water), grow your Kyoto Bonsai across 7 stages, and protect your peace with Low-Energy Mode and the Rest Day Shield.
+      </p>
+      <p style="margin:0 0 18px; font-size:0.82rem; color:var(--text-muted);">
+        Everything is saved privately in your browser with portable JSON backups anytime.
+      </p>
+      <button class="btn btn-primary" style="width:100%;" data-action="dismiss-welcome">🌱 Start My Garden</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h2 id="reset-title" style="margin:0 0 8px; font-family:var(--font-serif);">Reset All Garden Data?</h2>
+      <p style="margin:0 0 16px; font-size:0.86rem; color:var(--text-muted);">
+        This will permanently clear your XP, streaks, relics, habits, and history. Consider downloading a JSON backup first.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-sm" data-action="close-modals">Cancel</button>
+        <button class="btn btn-danger btn-sm" data-action="confirm-reset">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button class="toast-undo" id="toast-undo" data-action="undo-last" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // === SECTION: CONSTANTS & CONFIGURATION ===
+      const STORAGE_KEY = 'kaizen_garden_prod_v2';
+      const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const DAY_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+      const BONSAI_STAGES = [
+        { level: 1, name: 'Seed',                    minXp: 0 },
+        { level: 2, name: 'Sprout',                  minXp: 65 },
+        { level: 3, name: 'Young Sapling',           minXp: 160 },
+        { level: 4, name: 'Sculpted Bonsai',         minXp: 300 },
+        { level: 5, name: 'Lush Canopy',             minXp: 500 },
+        { level: 6, name: 'Flowering Master Bonsai', minXp: 780 },
+        { level: 7, name: 'Celestial Blossom Bonsai',minXp: 1150 },
+      ];
+
+      const RELICS = [
+        { id: 'basin',    icon: '🎋', name: 'Tsukubai Basin',    cost: 20,  hint: '1st Water or 20 💎' },
+        { id: 'lantern',  icon: '🏮', name: 'Yukimi Lantern',    cost: 40,  hint: '40 💎' },
+        { id: 'koiPond',  icon: '🐟', name: 'Mini Koi Pond',     cost: 65,  hint: '65 💎' },
+        { id: 'palette',  icon: '🎨', name: 'Watercolor Stone',  cost: 45,  hint: '3 Walks or 45 💎' },
+        { id: 'shrine',   icon: '📓', name: 'Notebook Shrine',   cost: 50,  hint: '50 💎' },
+        { id: 'kettle',   icon: '🫖', name: 'Hearth Kettle',     cost: 60,  hint: '3 Dinners or 60 💎' },
+        { id: 'teaTray',  icon: '🍵', name: 'Matcha Tea Tray',   cost: 55,  hint: '55 💎' },
+        { id: 'blossoms', icon: '🌸', name: 'Cherry Blossoms',   cost: 110, hint: '110 💎' },
+      ];
+
+      const DINNER_MODES = {
+        easy:    { label: '🥣 Easy / Leftovers',        xp: 10, drops: 0,  skillXp: 5,  isHome: false, meta: '+10 XP' },
+        home:    { label: '🍳 Home-Cooked',             xp: 25, drops: 15, skillXp: 15, isHome: true,  meta: '+25 XP • +15 💎' },
+        scratch: { label: '👨‍🍳 From Scratch / New',    xp: 40, drops: 25, skillXp: 25, isHome: true,  meta: '+40 XP • +25 💎' },
+      };
+
+      // === SECTION: STATE & DEFENSIVE STORAGE ===
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function createDefaultState() {
+        return {
+          schemaVersion: 2,
+          onboarded: false,
+          theme: 'light',
+          lastDate: getTodayStr(),
+          energyMode: 'full', // 'full' (65 XP) | 'low' (35 XP)
+          restDayToday: false,
+          totalXp: 0,
+          dailyXp: 0,
+          zenDrops: 25,
+          daysCompleted: 0,
+          dailyGoalMet: false,
+          streak: 0,
+          wateredToday: false,
+          sandPattern: 0, // 0: Concentric Ripples, 1: Flowing Waves, 2: Kyoto Spiral
+          unlockedRelics: {},
+          counters: { waters: 0, walks: 0, homeDinners: 0, sparks: 0 },
+          dailyLog: {},
+          walkToday: { mode: null, weather: false, earnedXp: 0, counted: false },
+          dinnerToday: { mode: null, kitchenReset: false, cookedTogether: false, note: '', earnedXp: 0, earnedDrops: 0, earnedSkillXp: 0, countedHome: false },
+          dinnerHistory: [],
+          habits: [
+            { id: 'h-water', title: '💧 1 Glass of Water in the Morning', xp: 15, drops: 10, done: false, isAnchor: true },
+            { id: 'h-hydro', title: '🚰 Afternoon Hydration Check',         xp: 10, drops: 5,  done: false },
+            { id: 'h-move',  title: '🤸 5-Minute Stretch or Mobility',      xp: 15, drops: 5,  done: false },
+            { id: 'h-mind',  title: '🧘 3-Minute Mindfulness / Breathing',  xp: 10, drops: 5,  done: false },
+            { id: 'h-tidy',  title: '🧹 5-Minute Surface Tidy',             xp: 10, drops: 5,  done: false },
+            { id: 'h-sleep', title: '🌙 Evening Wind-Down Routine',         xp: 15, drops: 5,  done: false },
+          ],
+          schedule: [
+            { id: 's-1', title: '🛒 Weekly Grocery Run',      time: 'Morning',   days: [6] },
+            { id: 's-2', title: '📋 Weekly Planning & Reset', time: 'Evening',   days: [0] },
+            { id: 's-3', title: '🌲 Midweek Nature Walk',     time: 'Afternoon', days: [3] },
+          ],
+          scheduleStatus: {},
+          oneOffTasks: [],
+          skills: {
+            craft:  { name: 'Craft & Studio',  icon: '🎨', xp: 0, quests: ['Sketch a quick object for 10 minutes', 'Test a new color palette or texture', 'Write 1 page in a pocket notebook'] },
+            code:   { name: 'Code & Tinker',   icon: '💻', xp: 0, quests: ['Refactor or build a tiny utility', 'Organize digital notes or bookmarks', 'Learn one new keyboard shortcut'] },
+            wild:   { name: 'Wild & Outdoors', icon: '🌲', xp: 0, quests: ['Take a 10-minute fresh-air walk', 'Observe local trees, birds, or sky', 'Stretch outside in natural light'] },
+            hearth: { name: 'Hearth & Kitchen',icon: '🍳', xp: 0, quests: ['Brew a mindful cup of tea', 'Prep one ingredient for tomorrow', 'Try a new spice or simple recipe'] },
+          },
+          spark: { domain: 'craft', index: 0 },
+        };
+      }
+
+      let state = createDefaultState();
+      let waterAnimActive = false;
+      let undoSnapshot = null;
+      let toastTimer = null;
+      let timerSeconds = 600;
+      let timerInterval = null;
+
+      function deepMerge(parsed) {
+        const def = createDefaultState();
+        const merged = {
+          ...def,
+          ...parsed,
+          unlockedRelics: { ...def.unlockedRelics, ...(parsed.unlockedRelics || {}) },
+          counters: { ...def.counters, ...(parsed.counters || {}) },
+          dailyLog: (parsed.dailyLog && typeof parsed.dailyLog === 'object') ? parsed.dailyLog : {},
+          walkToday: { ...def.walkToday, ...(parsed.walkToday || {}) },
+          dinnerToday: { ...def.dinnerToday, ...(parsed.dinnerToday || {}) },
+          dinnerHistory: Array.isArray(parsed.dinnerHistory) ? parsed.dinnerHistory : [],
+          habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : def.habits,
+          schedule: Array.isArray(parsed.schedule) ? parsed.schedule : def.schedule,
+          scheduleStatus: (parsed.scheduleStatus && typeof parsed.scheduleStatus === 'object') ? parsed.scheduleStatus : {},
+          oneOffTasks: Array.isArray(parsed.oneOffTasks) ? parsed.oneOffTasks : [],
+          skills: def.skills,
+          spark: { ...def.spark, ...(parsed.spark || {}) },
+        };
+        if (parsed.skills && typeof parsed.skills === 'object') {
+          Object.keys(def.skills).forEach((k) => {
+            if (parsed.skills[k]) {
+              merged.skills[k] = {
+                ...def.skills[k],
+                ...parsed.skills[k],
+                quests: Array.isArray(parsed.skills[k].quests) && parsed.skills[k].quests.length
+                  ? parsed.skills[k].quests
+                  : def.skills[k].quests,
+              };
+            }
+          });
+        }
+        return merged;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') state = deepMerge(parsed);
+          }
+        } catch (err) {
+          state = createDefaultState();
+        }
+        const today = getTodayStr();
+        if (state.lastDate !== today) rolloverDay(today, false);
+        applyTheme();
+        saveState();
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+      }
+
+      function pushUndo() {
+        try { undoSnapshot = JSON.stringify(state); } catch (err) { undoSnapshot = null; }
+      }
+
+      function rolloverDay(newDate, manual) {
+        const anchor = state.habits.find((h) => h.isAnchor);
+        const keptStreak = state.dailyGoalMet || state.restDayToday || !!(anchor && anchor.done);
+        if (manual && keptStreak && !state.dailyGoalMet && !state.restDayToday) {
+          state.daysCompleted += 1;
+          state.streak += 1;
+        } else if (!keptStreak) {
+          state.streak = 0;
+        }
+        state.lastDate = newDate;
+        state.dailyXp = 0;
+        state.dailyGoalMet = false;
+        state.restDayToday = false;
+        state.wateredToday = false;
+        state.walkToday = createDefaultState().walkToday;
+        state.dinnerToday = createDefaultState().dinnerToday;
+        state.habits.forEach((h) => { h.done = false; });
+        state.scheduleStatus = {};
+        state.oneOffTasks = state.oneOffTasks.filter((t) => !t.done);
+      }
+
+      // === SECTION: HELPERS & PROGRESSION ===
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getDailyTarget() { return state.energyMode === 'low' ? 35 : 65; }
+
+      function getBonsaiStage(xp) {
+        let stage = BONSAI_STAGES[0];
+        for (let i = 0; i < BONSAI_STAGES.length; i++) {
+          if (xp >= BONSAI_STAGES[i].minXp) stage = BONSAI_STAGES[i];
+        }
+        const next = BONSAI_STAGES.find((s) => s.level === stage.level + 1) || null;
+        return { stage, next };
+      }
+
+      function recordTodayLog() {
+        state.dailyLog[getTodayStr()] = { xp: state.dailyXp, rest: !!state.restDayToday };
+      }
+
+      function addRewards(xp, drops, skillKey, skillXp) {
+        const prevLv = getBonsaiStage(state.totalXp).stage.level;
+        state.totalXp = Math.max(0, state.totalXp + (xp || 0));
+        state.dailyXp = Math.max(0, state.dailyXp + (xp || 0));
+        state.zenDrops = Math.max(0, (state.zenDrops || 0) + (drops || 0));
+        if (skillKey && state.skills[skillKey]) {
+          state.skills[skillKey].xp = Math.max(0, state.skills[skillKey].xp + (skillXp !== undefined ? skillXp : (xp || 0)));
+        }
+        recordTodayLog();
+        if (!state.dailyGoalMet && state.dailyXp >= getDailyTarget()) {
+          state.dailyGoalMet = true;
+          state.daysCompleted += 1;
+          state.streak += 1;
+          showToast('🌿 +1% Better Today Achieved! Streak +1');
+        }
+        const newStage = getBonsaiStage(state.totalXp).stage;
+        if (newStage.level > prevLv) {
+          showToast(`🌸 Bonsai evolved to Lv ${newStage.level}: ${newStage.name}!`);
+        }
+        saveState();
+      }
+
+      function unlockRelic(id, name) {
+        if (!state.unlockedRelics[id]) {
+          state.unlockedRelics[id] = true;
+          saveState();
+          showToast(`✨ Relic Unlocked: ${name}!`);
+        }
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const btn = document.getElementById('btn-theme');
+        if (btn) btn.textContent = isDark ? '☀️ Day' : '🌙 Night';
+      }
+
+      function showToast(msg, allowUndo) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        document.getElementById('toast-undo').style.display = allowUndo && undoSnapshot ? 'inline-block' : 'none';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+      }
+
+      // === SECTION: RENDERERS — KYOTO COURTYARD DIORAMA ===
+      function renderDiorama() {
+        const { stage } = getBonsaiStage(state.totalXp);
+        const lv = stage.level;
+        const r = state.unlockedRelics || {};
+        const isDark = state.theme === 'dark';
+
+        // 3 Raked Zen Sand Patterns
+        const sandStroke = isDark ? '#324A63' : '#C3D3CA';
+        const pat = state.sandPattern % 3;
+        let sandSvg = '';
+        if (pat === 0) {
+          // Concentric Ripples
+          sandSvg = `
+            <ellipse cx="300" cy="222" rx="235" ry="30" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>
+            <ellipse cx="300" cy="222" rx="175" ry="22" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>
+            <ellipse cx="300" cy="222" rx="115" ry="14" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>`;
+        } else if (pat === 1) {
+          // Flowing Waves
+          sandSvg = `
+            <path d="M 20 206 Q 160 194 300 206 T 580 206" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>
+            <path d="M 20 222 Q 160 210 300 222 T 580 222" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>
+            <path d="M 20 238 Q 160 226 300 238 T 580 238" fill="none" stroke="${sandStroke}" stroke-width="1.8" opacity="0.85"/>`;
+        } else {
+          // Kyoto Spiral
+          sandSvg = `
+            <path d="M 30 208 C 140 190, 210 242, 300 224 C 390 206, 460 244, 570 220" fill="none" stroke="${sandStroke}" stroke-width="1.8" stroke-dasharray="10 5"/>
+            <path d="M 30 226 C 140 208, 210 256, 300 238 C 390 220, 460 258, 570 234" fill="none" stroke="${sandStroke}" stroke-width="1.8" stroke-dasharray="10 5"/>`;
+        }
+
+        // Botanical Foliage Palette
+        const leafDark = isDark ? '#1F6E54' : '#21513C';
+        const leafMid  = isDark ? '#2FA378' : '#2D6A4F';
+        const leafHi   = isDark ? '#4AD295' : '#52B788';
+        const barkMain = isDark ? '#543C2E' : '#5E4232';
+        const barkHi   = isDark ? '#705240' : '#7D5A46';
+
+        // 7-Stage Evolving Bonsai Tree (Centered at x=300, pot rim y=185)
+        let treeSvg = '';
+        if (lv === 1) {
+          treeSvg = `<ellipse cx="300" cy="182" rx="7" ry="4" fill="${barkMain}"/>`;
+        } else if (lv === 2) {
+          treeSvg = `
+            <path d="M300 185 Q299 168 300 156" stroke="${barkMain}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="bonsai-canopy">
+              <ellipse cx="290" cy="153" rx="11" ry="5" transform="rotate(-24 290 153)" fill="${leafHi}"/>
+              <ellipse cx="310" cy="153" rx="11" ry="5" transform="rotate(24 310 153)" fill="${leafMid}"/>
+            </g>`;
+        } else if (lv === 3) {
+          treeSvg = `
+            <path d="M300 185 Q292 162 302 136" stroke="${barkMain}" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g class="bonsai-canopy">
+              <circle cx="290" cy="136" r="18" fill="${leafDark}"/>
+              <circle cx="310" cy="130" r="20" fill="${leafMid}"/>
+              <circle cx="302" cy="122" r="12" fill="${leafHi}"/>
+            </g>`;
+        } else if (lv === 4) {
+          treeSvg = `
+            <path d="M300 185 C278 162, 318 142, 294 112 C288 102, 304 92, 308 86" stroke="${barkMain}" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M292 148 Q264 140 250 126" stroke="${barkMain}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <path d="M302 132 Q330 124 344 112" stroke="${barkMain}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <g class="bonsai-canopy">
+              <ellipse cx="248" cy="122" rx="28" ry="14" fill="${leafDark}"/><ellipse cx="252" cy="118" rx="18" ry="9" fill="${leafHi}"/>
+              <ellipse cx="344" cy="108" rx="28" ry="14" fill="${leafDark}"/><ellipse cx="340" cy="104" rx="18" ry="9" fill="${leafMid}"/>
+              <ellipse cx="300" cy="86" rx="36" ry="18" fill="${leafDark}"/><ellipse cx="304" cy="82" rx="26" ry="13" fill="${leafMid}"/><ellipse cx="298" cy="77" rx="16" ry="8" fill="${leafHi}"/>
+            </g>`;
+        } else if (lv === 5) {
+          treeSvg = `
+            <path d="M300 185 C272 160, 324 138, 294 104 C284 92, 304 80, 306 72" stroke="${barkMain}" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M288 148 Q254 138 236 122" stroke="${barkMain}" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <path d="M304 128 Q340 120 356 104" stroke="${barkMain}" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <g class="bonsai-canopy">
+              <ellipse cx="236" cy="118" rx="34" ry="16" fill="${leafDark}"/><ellipse cx="240" cy="113" rx="24" ry="10" fill="${leafHi}"/>
+              <ellipse cx="356" cy="100" rx="34" ry="16" fill="${leafDark}"/><ellipse cx="352" cy="95" rx="24" ry="10" fill="${leafMid}"/>
+              <ellipse cx="300" cy="74" rx="46" ry="22" fill="${leafDark}"/><ellipse cx="304" cy="70" rx="36" ry="16" fill="${leafMid}"/><ellipse cx="296" cy="64" rx="24" ry="10" fill="${leafHi}"/>
+            </g>`;
+        } else {
+          const celestial = lv >= 7;
+          treeSvg = `
+            <path d="M300 185 C268 160, 328 136, 292 100 C280 86, 306 72, 308 62" stroke="${barkMain}" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M297 180 C272 160, 322 138, 294 104" stroke="${barkHi}" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <path d="M286 146 Q246 138 228 120" stroke="${barkMain}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <path d="M306 126 Q348 118 366 100" stroke="${barkMain}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <g class="bonsai-canopy">
+              <ellipse cx="228" cy="116" rx="38" ry="18" fill="${leafDark}"/><ellipse cx="232" cy="111" rx="28" ry="12" fill="${leafMid}"/><ellipse cx="228" cy="107" rx="16" ry="7" fill="${leafHi}"/>
+              <ellipse cx="366" cy="96" rx="38" ry="18" fill="${leafDark}"/><ellipse cx="362" cy="91" rx="28" ry="12" fill="${leafMid}"/><ellipse cx="364" cy="87" rx="16" ry="7" fill="${leafHi}"/>
+              <ellipse cx="300" cy="64" rx="54" ry="25" fill="${leafDark}"/><ellipse cx="304" cy="60" rx="42" ry="18" fill="${leafMid}"/><ellipse cx="296" cy="54" rx="26" ry="11" fill="${leafHi}"/>
+              <circle cx="276" cy="58" r="5" fill="#F4A8B8"/><circle cx="324" cy="62" r="5.5" fill="#F9C6D0"/>
+              <circle cx="232" cy="108" r="4.5" fill="#F4A8B8"/><circle cx="360" cy="90" r="4.5" fill="#F9C6D0"/>
+              ${celestial ? '<circle cx="302" cy="44" r="5.5" fill="#F2B84B" opacity="0.9"/><circle cx="262" cy="70" r="3.5" fill="#F2B84B"/>' : ''}
+            </g>`;
+        }
+
+        // Sky Elements (Day vs Night)
+        const skySvg = isDark
+          ? `
+            <path d="M 510 30 A 18 18 0 1 0 530 52 A 14 14 0 1 1 510 30 Z" fill="#F2E7C4"/>
+            <circle class="star-twinkle" cx="110" cy="36" r="1.5" fill="#EBF4F0"/>
+            <circle class="star-twinkle" style="animation-delay:1s" cx="195" cy="24" r="1.3" fill="#EBF4F0"/>
+            <circle class="star-twinkle" style="animation-delay:2.1s" cx="390" cy="30" r="1.6" fill="#EBF4F0"/>
+            <circle class="star-twinkle" style="animation-delay:0.6s" cx="448" cy="56" r="1.2" fill="#EBF4F0"/>
+            <circle class="firefly" cx="148" cy="108" r="2.8" fill="#4AD295"/>
+            <circle class="firefly" style="animation-delay:1.5s" cx="436" cy="94" r="2.4" fill="#F2B84B"/>
+            <circle class="firefly" style="animation-delay:2.7s" cx="218" cy="146" r="2.3" fill="#4AD295"/>`
+          : `
+            <circle cx="512" cy="44" r="24" fill="url(#sunGlow)"/>
+            <g class="cloud-drift" opacity="0.82">
+              <ellipse cx="146" cy="44" rx="34" ry="10" fill="#FFFFFF"/>
+              <ellipse cx="168" cy="39" rx="22" ry="9" fill="#FFFFFF"/>
+            </g>
+            <g class="cloud-drift" style="animation-delay:-8s" opacity="0.68">
+              <ellipse cx="412" cy="58" rx="28" ry="8" fill="#FFFFFF"/>
+            </g>`;
+
+        // 8 Richly Illustrated Inline SVG Vector Relics
+        const relicsSvg = `
+          ${r.basin ? `
+            <g aria-label="Tsukubai Water Basin">
+              <ellipse cx="84" cy="234" rx="22" ry="10" fill="#6D7D75" stroke="#4D5C55" stroke-width="1.5"/>
+              <ellipse cx="84" cy="232" rx="16" ry="7" fill="#4A8BB2"/>
+              <ellipse class="water-ripple" cx="84" cy="232" rx="9" ry="4" fill="none" stroke="#E3ECF7" stroke-width="1.3"/>
+              <line x1="60" y1="220" x2="84" y2="228" stroke="#5E7A4B" stroke-width="4" stroke-linecap="round"/>
+              <line x1="74" y1="226" x2="100" y2="220" stroke="#A68256" stroke-width="2" stroke-linecap="round"/>
+            </g>` : ''}
+
+          ${r.lantern ? `
+            <g aria-label="Yukimi Stone Lantern">
+              ${isDark ? '<circle cx="514" cy="170" r="32" fill="url(#lanternGlow)"/>' : ''}
+              <rect x="510" y="178" width="8" height="18" fill="#7C8A84"/>
+              <rect x="505" y="165" width="18" height="13" rx="2" fill="#8E9C96"/>
+              <rect x="509" y="168" width="10" height="7" rx="1" fill="${isDark ? '#F2B84B' : '#EED69C'}"/>
+              <path d="M496 165 Q514 152 532 165 Z" fill="#6D7B75"/>
+              <circle cx="514" cy="154" r="3" fill="#6D7B75"/>
+            </g>` : ''}
+
+          ${r.koiPond ? `
+            <g aria-label="Mini Koi Pond">
+              <ellipse cx="164" cy="236" rx="44" ry="15" fill="url(#pondGrad)" stroke="#5C746B" stroke-width="1.5"/>
+              <ellipse cx="142" cy="232" rx="7" ry="3.5" fill="#2D6A4F"/>
+              <ellipse cx="186" cy="240" rx="6" ry="3" fill="#3D8563"/>
+              <g class="koi-a"><ellipse cx="156" cy="236" rx="7" ry="2.5" fill="#E86A3E"/><polygon points="149,236 144,233 144,239" fill="#E86A3E"/></g>
+              <g class="koi-b"><ellipse cx="174" cy="233" rx="6.5" ry="2.2" fill="#FAFDFB"/><polygon points="180,233 185,231 185,235" fill="#D96B43"/></g>
+            </g>` : ''}
+
+          ${r.palette ? `
+            <g aria-label="Watercolor and Brush Stone">
+              <ellipse cx="222" cy="252" rx="18" ry="7" fill="#7D8782" stroke="#57615C" stroke-width="1"/>
+              <circle cx="213" cy="251" r="2.6" fill="#2B4C7E"/>
+              <circle cx="222" cy="252" r="2.6" fill="#D96B43"/>
+              <circle cx="231" cy="251" r="2.6" fill="#2D6A4F"/>
+              <line x1="208" y1="258" x2="236" y2="255" stroke="#5E4232" stroke-width="2" stroke-linecap="round"/>
+            </g>` : ''}
+
+          ${r.shrine ? `
+            <g aria-label="Pocket Notebook Shrine">
+              <line x1="442" y1="238" x2="442" y2="218" stroke="#D96B43" stroke-width="2.5"/>
+              <line x1="466" y1="238" x2="466" y2="218" stroke="#D96B43" stroke-width="2.5"/>
+              <line x1="436" y1="219" x2="472" y2="219" stroke="#D96B43" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="447" y="226" width="14" height="12" rx="1.5" fill="#2B4C7E" stroke="#182420" stroke-width="0.9"/>
+              <line x1="451" y1="226" x2="451" y2="238" stroke="#F2B84B" stroke-width="1.2"/>
+            </g>` : ''}
+
+          ${r.kettle ? `
+            <g aria-label="Cast Iron Hearth Kettle">
+              <ellipse cx="410" cy="212" rx="13" ry="9" fill="#262E36"/>
+              <path d="M401 207 Q410 194 419 207" fill="none" stroke="#1B2126" stroke-width="2.2"/>
+              <path d="M422 209 L430 205" stroke="#262E36" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="steam-wisp" d="M409 199 Q406 192 411 186" fill="none" stroke="#EBF4F0" stroke-width="1.5" stroke-linecap="round"/>
+              <path class="steam-wisp" style="animation-delay:1.4s" d="M414 200 Q417 193 413 187" fill="none" stroke="#EBF4F0" stroke-width="1.3" stroke-linecap="round"/>
+            </g>` : ''}
+
+          ${r.teaTray ? `
+            <g aria-label="Matcha and Cookie Tea Tray">
+              <rect x="358" y="236" width="38" height="10" rx="3" fill="#7D5A46" stroke="#4A3426" stroke-width="1"/>
+              <ellipse cx="370" cy="236" rx="6" ry="3.5" fill="#2D6A4F"/>
+              <circle cx="384" cy="237" r="4" fill="#C98A4B"/>
+              <circle cx="383" cy="236" r="0.9" fill="#3A2618"/>
+              <circle cx="386" cy="238" r="0.9" fill="#3A2618"/>
+            </g>` : ''}
+
+          ${(r.blossoms || lv >= 7) ? `
+            <g aria-label="Floating Cherry Blossoms">
+              <circle class="floating-petal" cx="196" cy="48" r="3.4" fill="#F4A8B8"/>
+              <circle class="floating-petal" style="animation-delay:2.1s" cx="332" cy="40" r="3.2" fill="#F9C6D0"/>
+              <circle class="floating-petal" style="animation-delay:4.2s" cx="268" cy="56" r="3" fill="#E87A90"/>
+              <circle class="floating-petal" style="animation-delay:6s" cx="384" cy="52" r="2.8" fill="#F4A8B8"/>
+            </g>` : ''}
+        `;
+
+        const dropsSvg = waterAnimActive ? `
+          <g class="water-drop">
+            <text x="272" y="54" font-size="16">💧</text>
+            <text x="298" y="38" font-size="16">💧</text>
+            <text x="326" y="56" font-size="16">💧</text>
+          </g>` : '';
+
+        document.getElementById('garden-svg-wrap').innerHTML = `
+          <svg class="garden-svg" viewBox="0 0 600 270" role="img" aria-label="Kyoto Zen Courtyard Diorama">
+            <defs>
+              <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D2E4DB"/>
+                <stop offset="65%" stop-color="#EAF2EE"/>
+                <stop offset="100%" stop-color="#F5F3EA"/>
+              </linearGradient>
+              <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0A121E"/>
+                <stop offset="65%" stop-color="#132236"/>
+                <stop offset="100%" stop-color="#1C3047"/>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FCE8B2" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#FCE8B2" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F2B84B" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#F2B84B" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sandDay" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E4ECE7"/>
+                <stop offset="100%" stop-color="#D3DFD8"/>
+              </linearGradient>
+              <linearGradient id="sandNight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1B2C3E"/>
+                <stop offset="100%" stop-color="#142130"/>
+              </linearGradient>
+              <linearGradient id="pondGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${isDark ? '#254C6B' : '#4C82A8'}"/>
+                <stop offset="100%" stop-color="${isDark ? '#1A344B' : '#2B4C7E'}"/>
+              </linearGradient>
+              <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1F385E"/>
+                <stop offset="50%" stop-color="#355D96"/>
+                <stop offset="100%" stop-color="#1B3052"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="600" height="190" fill="${isDark ? 'url(#skyNight)' : 'url(#skyDay)'}"/>
+            ${skySvg}
+
+            <!-- Layered Misty Mountains -->
+            <path d="M 0 190 L 0 134 Q 110 92 220 136 T 435 126 T 600 138 L 600 190 Z" fill="${isDark ? '#16283C' : '#C4D7CD'}" opacity="0.68"/>
+            <path d="M 0 190 L 0 152 Q 145 122 290 154 T 600 144 L 600 190 Z" fill="${isDark ? '#1D3347' : '#AFC8BB'}" opacity="0.78"/>
+
+            <!-- Bamboo Framing Stalks -->
+            <g stroke="${isDark ? '#265E4D' : '#4E8267'}" stroke-width="5" opacity="0.58">
+              <line x1="20" y1="0" x2="24" y2="190"/>
+              <line x1="36" y1="14" x2="38" y2="190" stroke-width="3"/>
+              <line x1="578" y1="0" x2="574" y2="190"/>
+              <line x1="564" y1="18" x2="562" y2="190" stroke-width="3"/>
+            </g>
+
+            <!-- Stone Zen Courtyard Base & Raked Sand -->
+            <rect x="0" y="188" width="600" height="82" fill="${isDark ? 'url(#sandNight)' : 'url(#sandDay)'}"/>
+            <line x1="0" y1="188" x2="600" y2="188" stroke="${isDark ? '#2D4359' : '#B6C7BD'}" stroke-width="2.5"/>
+            ${sandSvg}
+
+            <!-- Moss Tufts -->
+            <ellipse cx="52" cy="198" rx="18" ry="5.5" fill="${isDark ? '#235946' : '#4B8366'}" opacity="0.7"/>
+            <ellipse cx="548" cy="202" rx="20" ry="6" fill="${isDark ? '#235946' : '#4B8366'}" opacity="0.7"/>
+
+            <!-- Clickable Bonsai in Glazed Kyoto Indigo Pot -->
+            <g class="bonsai-hit" data-action="water-bonsai" title="Tap Bonsai to Water">
+              <rect x="248" y="204" width="104" height="6" rx="2" fill="#4A3426"/>
+              <rect x="256" y="210" width="9" height="7" rx="1" fill="#3A281D"/>
+              <rect x="335" y="210" width="9" height="7" rx="1" fill="#3A281D"/>
+              <path d="M 258 184 L 342 184 L 334 204 L 266 204 Z" fill="url(#potGrad)" stroke="#162844" stroke-width="1.2"/>
+              <rect x="254" y="179" width="92" height="7" rx="3" fill="#2B4C7E"/>
+              ${treeSvg}
+            </g>
+
+            ${relicsSvg}
+            ${dropsSvg}
+          </svg>
+        `;
+
+        document.getElementById('btn-water-bonsai').textContent = state.wateredToday
+          ? '💧 Watered Today ✓'
+          : '💧 Water Bonsai (+10 XP)';
+
+        const patNames = ['Ripples', 'Waves', 'Spiral'];
+        document.getElementById('btn-rake-sand').textContent = `〰️ Rake Sand (${patNames[pat]})`;
+
+        document.getElementById('relics-strip').innerHTML = RELICS.map((rel) => {
+          const unlocked = !!r[rel.id];
+          return `
+            <div class="relic-chip ${unlocked ? 'unlocked' : 'locked'}">
+              <span style="font-size:1.2rem;">${rel.icon}</span>
+              <strong>${escapeHtml(rel.name)}</strong>
+              ${unlocked
+                ? '<span style="font-size:0.68rem; color:var(--secondary);">Unlocked ✓</span>'
+                : `<span style="font-size:0.66rem; color:var(--text-muted);">${rel.hint}</span>
+                   <button class="btn btn-sm" style="padding:2px 8px; font-size:0.68rem; margin-top:2px;" data-action="buy-relic" data-id="${rel.id}">💎 ${rel.cost}</button>`}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // === SECTION: RENDERERS — VIEWS ===
+      function renderStatusBar() {
+        const now = new Date();
+        document.getElementById('header-date').textContent = now.toLocaleDateString(undefined, {
+          weekday: 'long', month: 'short', day: 'numeric', year: 'numeric',
+        });
+
+        const { stage, next } = getBonsaiStage(state.totalXp);
+        const target = getDailyTarget();
+        const pct = Math.min(100, Math.round((state.dailyXp / target) * 100));
+        const circ = 169.65;
+
+        document.getElementById('daily-ring-arc').setAttribute('stroke-dashoffset', (circ - (circ * pct) / 100).toFixed(2));
+        document.getElementById('daily-ring-pct').textContent = `${pct}%`;
+        document.getElementById('status-level').textContent = `Lv ${stage.level} ${stage.name}`;
+        document.getElementById('status-xp-desc').textContent = next
+          ? `${state.dailyXp} / ${target} XP today • ${next.minXp - state.totalXp} XP to Lv ${next.level}`
+          : `${state.dailyXp} / ${target} XP today • Max Bonsai Stage 🌸`;
+
+        document.getElementById('stat-compound').textContent = `${Math.pow(1.01, state.daysCompleted).toFixed(2)}x`;
+        document.getElementById('stat-streak').textContent = `${state.streak}🔥 Streak`;
+        document.getElementById('stat-drops').textContent = `💎 ${state.zenDrops || 0} Drops`;
+
+        const eBtn = document.getElementById('btn-energy');
+        eBtn.textContent = state.energyMode === 'low' ? '🌿 Low-Energy (35 XP)' : '⚡ Full-Power (65 XP)';
+        eBtn.className = `btn btn-sm ${state.energyMode === 'low' ? 'btn-secondary' : ''}`;
+
+        const rBtn = document.getElementById('btn-rest');
+        rBtn.textContent = state.restDayToday ? '🛡️ Rest Shield: Active' : '🛡️ Rest Shield: Off';
+        rBtn.className = `btn btn-sm ${state.restDayToday ? 'btn-warm' : ''}`;
+      }
+
+      function renderTodayView() {
+        renderStatusBar();
+        renderDiorama();
+
+        // Micro-Habits
+        document.getElementById('habits-list').innerHTML = state.habits.map((h) => `
+          <div class="task-row ${h.isAnchor ? 'anchor' : ''} ${h.done ? 'done' : ''}">
+            <div class="task-left" data-action="toggle-habit" data-id="${h.id}">
+              <div class="check-box">${h.done ? '✓' : ''}</div>
+              <div>
+                <div class="task-title">${escapeHtml(h.title)}</div>
+                <div class="task-meta">
+                  ${h.isAnchor ? '<span class="tag anchor">#1 Kaizen Anchor</span>' : ''}
+                  <span class="tag xp">+${h.xp} XP</span>
+                  ${h.drops ? `<span class="tag">+${h.drops} 💎</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Today's Scheduled Routines
+        const todayIdx = new Date().getDay();
+        document.getElementById('today-sched-sub').textContent = `Scheduled for ${DAY_FULL[todayIdx]}`;
+        const todaySched = state.schedule.filter((s) => Array.isArray(s.days) && s.days.includes(todayIdx));
+        document.getElementById('today-schedule-list').innerHTML = todaySched.length
+          ? todaySched.map((s) => {
+              const st = state.scheduleStatus[s.id] || { done: false, skipped: false };
+              return `
+                <div class="task-row ${st.done ? 'done' : ''} ${st.skipped ? 'skipped' : ''}">
+                  <div class="task-left" data-action="toggle-sched-today" data-id="${s.id}">
+                    <div class="check-box">${st.done ? '✓' : ''}</div>
+                    <div>
+                      <div class="task-title">${escapeHtml(s.title)}</div>
+                      <div class="task-meta">
+                        ${s.time ? `<span class="tag">${escapeHtml(s.time)}</span>` : ''}
+                        <span class="tag xp">+15 XP</span>
+                        ${st.skipped ? '<span class="tag warm">Skipped Today</span>' : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-sm" data-action="skip-sched-today" data-id="${s.id}">${st.skipped ? 'Undo' : 'Skip'}</button>
+                </div>
+              `;
+            }).join('')
+          : `<div style="font-size:0.82rem; color:var(--text-muted);">No recurring routines scheduled for ${DAY_FULL[todayIdx]}.</div>`;
+
+        // One-Off Tasks
+        document.getElementById('oneoff-list').innerHTML = state.oneOffTasks.length
+          ? state.oneOffTasks.map((t) => `
+              <div class="task-row ${t.done ? 'done' : ''}">
+                <div class="task-left" data-action="toggle-oneoff" data-id="${t.id}">
+                  <div class="check-box">${t.done ? '✓' : ''}</div>
+                  <div>
+                    <div class="task-title">${escapeHtml(t.title)}</div>
+                    <div class="task-meta"><span class="tag xp">+10 XP</span></div>
+                  </div>
+                </div>
+                <button class="btn btn-sm" data-action="delete-oneoff" data-id="${t.id}" aria-label="Delete">✕</button>
+              </div>
+            `).join('')
+          : `<div style="font-size:0.8rem; color:var(--text-muted);">No one-off tasks yet.</div>`;
+
+        // Daily Walk / Commute Quest
+        const w = state.walkToday;
+        document.getElementById('walk-tag').textContent = w.mode ? `Logged (+${w.earnedXp} XP)` : 'Not logged';
+        document.getElementById('walk-btn-std').className = `choice-btn ${w.mode === 'standard' ? 'active' : ''}`;
+        document.getElementById('walk-btn-out').className = `choice-btn ${w.mode === 'walked' ? 'active' : ''}`;
+        const wBtn = document.getElementById('walk-btn-weather');
+        wBtn.disabled = w.mode !== 'walked';
+        wBtn.className = `chip-toggle ${w.weather ? 'active' : ''}`;
+
+        // Cooking Dinner Card
+        const d = state.dinnerToday;
+        document.getElementById('dinner-tag').textContent = d.mode ? `Logged (+${d.earnedXp} XP)` : 'Not logged';
+        document.getElementById('dinner-modes').innerHTML = Object.keys(DINNER_MODES).map((k) => {
+          const cfg = DINNER_MODES[k];
+          return `
+            <button type="button" class="choice-btn ${d.mode === k ? 'active' : ''}" data-action="set-dinner" data-mode="${k}">
+              <div style="font-weight:700; font-size:0.84rem;">${cfg.label}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${cfg.meta}</div>
+            </button>
+          `;
+        }).join('');
+
+        const dis = d.mode ? '' : 'disabled';
+        document.getElementById('dinner-bonuses').innerHTML = `
+          <button type="button" class="chip-toggle ${d.kitchenReset ? 'active' : ''}" data-action="toggle-dinner-bonus" data-bonus="kitchenReset" ${dis}>🧼 Kitchen Reset (+15 XP)</button>
+          <button type="button" class="chip-toggle ${d.cookedTogether ? 'active' : ''}" data-action="toggle-dinner-bonus" data-bonus="cookedTogether" ${dis}>🤝 Cooked Together (+10 XP)</button>
+        `;
+
+        const noteInput = document.getElementById('dinner-note-input');
+        if (document.activeElement !== noteInput) noteInput.value = d.note || '';
+
+        const hist = (state.dinnerHistory || []).slice(0, 5);
+        document.getElementById('dinner-history').innerHTML = hist.length
+          ? `<div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Recent Dinners</div>` +
+            hist.map((e) => `
+              <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.78rem; padding:6px 9px; margin-bottom:5px; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+                <strong>${escapeHtml(e.note || 'Dinner')}</strong>
+                <span style="color:var(--text-muted);">${DINNER_MODES[e.mode] ? DINNER_MODES[e.mode].label : e.mode} • ${escapeHtml(e.date)}</span>
+              </div>
+            `).join('')
+          : `<div style="font-size:0.76rem; color:var(--text-muted);">Your last 5 logged dinners appear here.</div>`;
+      }
+
+      function renderWeeklyView() {
+        const todayIdx = new Date().getDay();
+        document.getElementById('weekly-grid').innerHTML = WEEK_ORDER.map((day) => {
+          const items = state.schedule.filter((s) => Array.isArray(s.days) && s.days.includes(day));
+          return `
+            <div class="week-card ${day === todayIdx ? 'today' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-family:var(--font-serif);">${DAY_FULL[day]}</strong>
+                ${day === todayIdx ? '<span class="tag xp">Today</span>' : ''}
+              </div>
+              ${items.length
+                ? items.map((it) => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 8px; margin-bottom:6px; background:var(--surface); border:1px solid var(--border); border-radius:8px; font-size:0.8rem;">
+                      <div>
+                        <strong>${escapeHtml(it.title)}</strong>
+                        ${it.time ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(it.time)}</div>` : ''}
+                      </div>
+                      <button class="btn btn-sm" style="padding:2px 6px;" data-action="delete-weekly" data-id="${it.id}" aria-label="Delete routine">✕</button>
+                    </div>
+                  `).join('')
+                : '<div style="font-size:0.78rem; color:var(--text-muted);">Open day</div>'}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHobbiesView() {
+        const domKey = state.skills[state.spark.domain] ? state.spark.domain : 'craft';
+        const dom = state.skills[domKey];
+        document.getElementById('spark-domain-pill').textContent = `${dom.icon} ${dom.name}`;
+        document.getElementById('spark-quest-text').textContent = dom.quests[state.spark.index % dom.quests.length];
+        updateTimerUI();
+
+        document.getElementById('skills-grid').innerHTML = Object.keys(state.skills).map((k) => {
+          const sk = state.skills[k];
+          const lv = Math.floor(sk.xp / 60) + 1;
+          const pct = Math.round(((sk.xp % 60) / 60) * 100);
+          return `
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <h3 class="card-title">${sk.icon} ${escapeHtml(sk.name)}</h3>
+                <span class="tag xp">Lv ${lv}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                <span>${sk.xp} XP total</span>
+                <span>${60 - (sk.xp % 60)} XP to Lv ${lv + 1}</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div>
+              <button class="btn btn-primary btn-sm" style="width:100%;" data-action="log-hobby" data-skill="${k}">＋ Log Hobby Quest (+20 XP)</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderInsightsView() {
+        const mult = Math.pow(1.01, state.daysCompleted).toFixed(2);
+        const c = state.counters || {};
+        const relicsCount = Object.values(state.unlockedRelics || {}).filter(Boolean).length;
+
+        document.getElementById('insights-stats').innerHTML = `
+          <div class="stat-box"><div class="stat-val">${state.daysCompleted}</div><div class="stat-lbl">Days +1% Better</div></div>
+          <div class="stat-box"><div class="stat-val">${mult}x</div><div class="stat-lbl">Compounding Factor</div></div>
+          <div class="stat-box"><div class="stat-val">${state.totalXp}</div><div class="stat-lbl">Total XP Earned</div></div>
+          <div class="stat-box"><div class="stat-val">${c.homeDinners || 0}</div><div class="stat-lbl">🍳 Home Dinners</div></div>
+          <div class="stat-box"><div class="stat-val">${c.walks || 0}</div><div class="stat-lbl">🌲 Outdoor Walks</div></div>
+          <div class="stat-box"><div class="stat-val">${c.sparks || 0}</div><div class="stat-lbl">✨ Spark Quests</div></div>
+          <div class="stat-box"><div class="stat-val">${relicsCount}/${RELICS.length}</div><div class="stat-lbl">🏯 Relics Unlocked</div></div>
+        `;
+
+        const cells = [];
+        const now = new Date();
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const entry = state.dailyLog[key];
+          let cls = '';
+          let title = `${key}: 0 XP`;
+          if (entry) {
+            if (entry.rest) { cls = 'rest'; title = `${key}: Rest Day Shield`; }
+            else if (entry.xp >= 60) { cls = 'l3'; title = `${key}: ${entry.xp} XP`; }
+            else if (entry.xp >= 30) { cls = 'l2'; title = `${key}: ${entry.xp} XP`; }
+            else if (entry.xp > 0) { cls = 'l1'; title = `${key}: ${entry.xp} XP`; }
+          }
+          cells.push(`<div class="heat-cell ${cls}" title="${title}">${d.getDate()}</div>`);
+        }
+        document.getElementById('heatmap-grid').innerHTML = cells.join('');
+      }
+
+      function renderSettingsView() {
+        document.getElementById('settings-habits').innerHTML = state.habits.map((h) => `
+          <div class="task-row">
+            <div>
+              <strong>${escapeHtml(h.title)}</strong>
+              <span class="tag xp" style="margin-left:6px;">+${h.xp} XP</span>
+            </div>
+            ${h.isAnchor ? '<span class="tag anchor">Anchor</span>' : `<button class="btn btn-danger btn-sm" data-action="delete-habit" data-id="${h.id}">Delete</button>`}
+          </div>
+        `).join('');
+
+        document.getElementById('settings-skills-form').innerHTML =
+          Object.keys(state.skills).map((k) => `
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span>${state.skills[k].icon}</span>
+              <input class="input" type="text" name="skill-${k}" value="${escapeHtml(state.skills[k].name)}" required />
+            </div>
+          `).join('') +
+          `<button class="btn btn-primary btn-sm" type="submit" style="justify-self:start;">Save Skill Names</button>`;
+
+        document.getElementById('backup-textarea').value = JSON.stringify(state, null, 2);
+      }
+
+      function renderAll() {
+        renderTodayView();
+        renderWeeklyView();
+        renderHobbiesView();
+        renderInsightsView();
+        renderSettingsView();
+      }
+
+      // === SECTION: FOCUS TIMER ===
+      function updateTimerUI() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('spark-timer').textContent = `${m}:${s}`;
+        document.getElementById('btn-timer-toggle').textContent = timerInterval ? '⏸ Pause Timer' : '▶ Start Timer';
+      }
+
+      function toggleTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          updateTimerUI();
+          return;
+        }
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds -= 1;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            completeSparkQuest();
+            timerSeconds = 600;
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+
+      function completeSparkQuest() {
+        state.counters.sparks = (state.counters.sparks || 0) + 1;
+        addRewards(30, 15, state.spark.domain, 30);
+        showToast('✨ 10-Min Spark Complete! +30 XP, +15 💎');
+        renderAll();
+      }
+
+      // === SECTION: NAVIGATION & EVENT DELEGATION ===
+      function switchView(name) {
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        const el = document.getElementById(`view-${name}`);
+        if (el) el.classList.add('active');
+        document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-view') === name);
+        });
+        if (name === 'settings') renderSettingsView();
+        if (name === 'insights') renderInsightsView();
+      }
+
+      function closeModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      }
+
+      function recalcDinner() {
+        const d = state.dinnerToday;
+        const cfg = d.mode ? DINNER_MODES[d.mode] : null;
+        const newXp = cfg ? (cfg.xp + (d.kitchenReset ? 15 : 0) + (d.cookedTogether ? 10 : 0)) : 0;
+        const newDrops = cfg ? cfg.drops : 0;
+        const newSkill = cfg ? cfg.skillXp : 0;
+        const isHome = !!(cfg && cfg.isHome);
+
+        if (isHome && !d.countedHome) {
+          state.counters.homeDinners = (state.counters.homeDinners || 0) + 1;
+          d.countedHome = true;
+          if (state.counters.homeDinners >= 3) unlockRelic('kettle', 'Cast Iron Hearth Kettle');
+        } else if (!isHome && d.countedHome) {
+          state.counters.homeDinners = Math.max(0, (state.counters.homeDinners || 0) - 1);
+          d.countedHome = false;
+        }
+
+        const dx = newXp - (d.earnedXp || 0);
+        const dd = newDrops - (d.earnedDrops || 0);
+        const ds = newSkill - (d.earnedSkillXp || 0);
+        d.earnedXp = newXp;
+        d.earnedDrops = newDrops;
+        d.earnedSkillXp = newSkill;
+        addRewards(dx, dd, 'hearth', ds);
+        upsertDinnerHistory();
+      }
+
+      function upsertDinnerHistory() {
+        const d = state.dinnerToday;
+        if (!d.mode) return;
+        const today = getTodayStr();
+        const entry = { date: today, mode: d.mode, note: (d.note || '').trim() || 'Dinner' };
+        const idx = state.dinnerHistory.findIndex((x) => x.date === today);
+        if (idx >= 0) state.dinnerHistory[idx] = entry;
+        else state.dinnerHistory.unshift(entry);
+        state.dinnerHistory = state.dinnerHistory.slice(0, 12);
+        saveState();
+      }
+
+      document.addEventListener('click', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.getAttribute('data-action');
+
+        if (action === 'switch-view') { switchView(el.getAttribute('data-view')); return; }
+
+        if (action === 'toggle-theme') {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          saveState();
+          renderDiorama();
+          return;
+        }
+
+        if (action === 'dismiss-welcome') {
+          state.onboarded = true;
+          saveState();
+          closeModals();
+          return;
+        }
+
+        if (action === 'close-modals') { closeModals(); return; }
+
+        if (action === 'open-reset-modal') {
+          document.getElementById('reset-modal').classList.add('open');
+          return;
+        }
+
+        if (action === 'confirm-reset') {
+          localStorage.removeItem(STORAGE_KEY);
+          state = createDefaultState();
+          state.onboarded = true;
+          saveState();
+          applyTheme();
+          closeModals();
+          renderAll();
+          showToast('🌱 Garden reset to fresh defaults');
+          return;
+        }
+
+        if (action === 'undo-last') {
+          if (undoSnapshot) {
+            state = deepMerge(JSON.parse(undoSnapshot));
+            undoSnapshot = null;
+            saveState();
+            renderAll();
+            showToast('↺ Action undone');
+          }
+          return;
+        }
+
+        if (action === 'new-day') {
+          pushUndo();
+          rolloverDay(getTodayStr(), true);
+          saveState();
+          renderAll();
+          showToast('🌅 Fresh Kaizen day started!', true);
+          return;
+        }
+
+        if (action === 'toggle-energy') {
+          state.energyMode = state.energyMode === 'low' ? 'full' : 'low';
+          saveState();
+          renderStatusBar();
+          showToast(state.energyMode === 'low' ? '🌿 Low-Energy Mode (35 XP target)' : '⚡ Full-Power Mode (65 XP target)');
+          return;
+        }
+
+        if (action === 'toggle-rest') {
+          state.restDayToday = !state.restDayToday;
+          recordTodayLog();
+          saveState();
+          renderAll();
+          showToast(state.restDayToday ? '🛡️ Rest Day Shield active — streak protected' : 'Rest Day Shield off');
+          return;
+        }
+
+        if (action === 'water-bonsai') {
+          waterAnimActive = true;
+          if (!state.wateredToday) {
+            state.wateredToday = true;
+            addRewards(10, 5);
+            showToast('💧 Bonsai watered! +10 XP, +5 💎');
+          } else {
+            showToast('💧 Gentle mist for your Bonsai');
+          }
+          renderAll();
+          setTimeout(() => { waterAnimActive = false; renderDiorama(); }, 950);
+          return;
+        }
+
+        if (action === 'rake-sand') {
+          state.sandPattern = (state.sandPattern + 1) % 3;
+          saveState();
+          renderDiorama();
+          return;
+        }
+
+        if (action === 'buy-relic') {
+          const id = el.getAttribute('data-id');
+          const rel = RELICS.find((x) => x.id === id);
+          if (!rel || state.unlockedRelics[id]) return;
+          if ((state.zenDrops || 0) < rel.cost) { showToast(`Need ${rel.cost} 💎 Zen Drops`); return; }
+          state.zenDrops -= rel.cost;
+          unlockRelic(id, rel.name);
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-habit') {
+          const h = state.habits.find((x) => x.id === el.getAttribute('data-id'));
+          if (!h) return;
+          h.done = !h.done;
+          addRewards(h.done ? h.xp : -h.xp, h.done ? (h.drops || 0) : -(h.drops || 0));
+          if (h.isAnchor) {
+            state.counters.waters = Math.max(0, (state.counters.waters || 0) + (h.done ? 1 : -1));
+            if (h.done) unlockRelic('basin', 'Tsukubai Water Basin');
+          }
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-sched-today') {
+          const id = el.getAttribute('data-id');
+          const cur = state.scheduleStatus[id] || { done: false, skipped: false };
+          cur.done = !cur.done;
+          if (cur.done) cur.skipped = false;
+          state.scheduleStatus[id] = cur;
+          addRewards(cur.done ? 15 : -15, cur.done ? 5 : -5);
+          renderAll();
+          return;
+        }
+
+        if (action === 'skip-sched-today') {
+          const id = el.getAttribute('data-id');
+          const cur = state.scheduleStatus[id] || { done: false, skipped: false };
+          cur.skipped = !cur.skipped;
+          if (cur.skipped) cur.done = false;
+          state.scheduleStatus[id] = cur;
+          saveState();
+          renderTodayView();
+          return;
+        }
+
+        if (action === 'toggle-oneoff') {
+          const t = state.oneOffTasks.find((x) => x.id === el.getAttribute('data-id'));
+          if (!t) return;
+          t.done = !t.done;
+          addRewards(t.done ? 10 : -10, t.done ? 5 : -5);
+          renderAll();
+          return;
+        }
+
+        if (action === 'delete-oneoff') {
+          pushUndo();
+          state.oneOffTasks = state.oneOffTasks.filter((x) => x.id !== el.getAttribute('data-id'));
+          saveState();
+          renderTodayView();
+          showToast('Task deleted', true);
+          return;
+        }
+
+        if (action === 'set-walk') {
+          const mode = el.getAttribute('data-mode');
+          const w = state.walkToday;
+          if (w.mode === mode) return;
+          const prevXp = w.earnedXp || 0;
+          w.mode = mode;
+          if (mode === 'standard') w.weather = false;
+          const newXp = mode === 'walked' ? (15 + (w.weather ? 10 : 0)) : 5;
+          w.earnedXp = newXp;
+          if (mode === 'walked' && !w.counted) {
+            state.counters.walks = (state.counters.walks || 0) + 1;
+            w.counted = true;
+            if (state.counters.walks >= 3) unlockRelic('palette', 'Watercolor Stone');
+          } else if (mode !== 'walked' && w.counted) {
+            state.counters.walks = Math.max(0, (state.counters.walks || 0) - 1);
+            w.counted = false;
+          }
+          addRewards(newXp - prevXp, 0, 'wild', newXp - prevXp);
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-weather') {
+          const w = state.walkToday;
+          if (w.mode !== 'walked') return;
+          w.weather = !w.weather;
+          const diff = w.weather ? 10 : -10;
+          w.earnedXp += diff;
+          addRewards(diff, 0, 'wild', diff);
+          renderAll();
+          return;
+        }
+
+        if (action === 'set-dinner') {
+          state.dinnerToday.mode = el.getAttribute('data-mode');
+          recalcDinner();
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-dinner-bonus') {
+          if (!state.dinnerToday.mode) return;
+          const b = el.getAttribute('data-bonus');
+          state.dinnerToday[b] = !state.dinnerToday[b];
+          recalcDinner();
+          renderAll();
+          return;
+        }
+
+        if (action === 'delete-weekly') {
+          pushUndo();
+          state.schedule = state.schedule.filter((x) => x.id !== el.getAttribute('data-id'));
+          saveState();
+          renderAll();
+          showToast('Routine removed', true);
+          return;
+        }
+
+        if (action === 'roll-spark') {
+          const keys = Object.keys(state.skills);
+          const nextDom = keys[Math.floor(Math.random() * keys.length)];
+          const nextIdx = Math.floor(Math.random() * state.skills[nextDom].quests.length);
+          state.spark = { domain: nextDom, index: nextIdx };
+          saveState();
+          renderHobbiesView();
+          return;
+        }
+
+        if (action === 'timer-toggle') { toggleTimer(); return; }
+        if (action === 'timer-reset') {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerSeconds = 600;
+          updateTimerUI();
+          return;
+        }
+
+        if (action === 'complete-spark') { completeSparkQuest(); return; }
+
+        if (action === 'log-hobby') {
+          const k = el.getAttribute('data-skill');
+          addRewards(20, 5, k, 20);
+          renderAll();
+          showToast(`+${20} XP in ${state.skills[k].name}!`);
+          return;
+        }
+
+        if (action === 'delete-habit') {
+          pushUndo();
+          state.habits = state.habits.filter((h) => h.id !== el.getAttribute('data-id'));
+          saveState();
+          renderAll();
+          showToast('Habit deleted', true);
+          return;
+        }
+
+        if (action === 'download-backup') {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kaizen-garden-backup-${getTodayStr()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('💾 Backup downloaded!');
+          } catch (err) {
+            showToast('Use Copy JSON instead');
+          }
+          return;
+        }
+
+        if (action === 'copy-backup') {
+          const ta = document.getElementById('backup-textarea');
+          ta.value = JSON.stringify(state, null, 2);
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          try { document.execCommand('copy'); showToast('📋 JSON copied to clipboard!'); } catch (err) {}
+          return;
+        }
+
+        if (action === 'restore-textarea') {
+          restoreJson(document.getElementById('backup-textarea').value.trim());
+          return;
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target.closest('form[data-action]');
+        if (!form) return;
+        e.preventDefault();
+        const action = form.getAttribute('data-action');
+
+        if (action === 'quick-add-habit') {
+          const inp = document.getElementById('quick-habit-input');
+          const title = inp.value.trim();
+          if (!title) return;
+          state.habits.push({ id: 'h-' + Date.now(), title, xp: 10, drops: 5, done: false });
+          inp.value = '';
+          saveState();
+          renderAll();
+          return;
+        }
+
+        if (action === 'add-oneoff') {
+          const inp = document.getElementById('oneoff-input');
+          const title = inp.value.trim();
+          if (!title) return;
+          state.oneOffTasks.unshift({ id: 't-' + Date.now(), title, done: false });
+          inp.value = '';
+          saveState();
+          renderTodayView();
+          return;
+        }
+
+        if (action === 'save-dinner-note') {
+          state.dinnerToday.note = document.getElementById('dinner-note-input').value.trim();
+          if (state.dinnerToday.mode) upsertDinnerHistory();
+          saveState();
+          renderTodayView();
+          showToast('Dinner note saved');
+          return;
+        }
+
+        if (action === 'add-weekly-item') {
+          const title = document.getElementById('wk-title').value.trim();
+          const time = document.getElementById('wk-time').value.trim();
+          const days = Array.from(document.querySelectorAll('#wk-days-checks input:checked')).map((c) => parseInt(c.value, 10));
+          if (!title || !days.length) { showToast('Add a title and pick at least one day'); return; }
+          state.schedule.push({ id: 's-' + Date.now(), title, time, days });
+          document.getElementById('wk-title').value = '';
+          document.getElementById('wk-time').value = '';
+          saveState();
+          renderAll();
+          showToast('Weekly routine added');
+          return;
+        }
+
+        if (action === 'save-skill-names') {
+          Object.keys(state.skills).forEach((k) => {
+            const inp = form.querySelector(`input[name="skill-${k}"]`);
+            if (inp && inp.value.trim()) state.skills[k].name = inp.value.trim();
+          });
+          saveState();
+          renderAll();
+          showToast('Skill tree names updated');
+          return;
+        }
+      });
+
+      document.getElementById('import-file').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => restoreJson(ev.target.result);
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      function restoreJson(raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.habits)) {
+            showToast('Invalid backup JSON');
+            return;
+          }
+          state = deepMerge(parsed);
+          applyTheme();
+          saveState();
+          renderAll();
+          showToast('🌸 Backup restored!');
+        } catch (err) {
+          showToast('Could not parse JSON');
+        }
+      }
+
+      // === SECTION: INIT ===
+      window.onload = function () {
+        loadState();
+        switchView('today');
+        renderAll();
+        if (!state.onboarded) {
+          document.getElementById('welcome-modal').classList.add('open');
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
